@@ -1,0 +1,18 @@
+import { useEffect } from 'react';
+
+export default function Toast({ message, onClose }) {
+  useEffect(() => {
+    if (!message) return;
+    const t = setTimeout(onClose, 2500);
+    return () => clearTimeout(t);
+  }, [message, onClose]);
+
+  if (!message) return null;
+
+  return (
+    <div className="toast">
+      <i className="ti ti-check" />
+      {message}
+    </div>
+  );
+}
